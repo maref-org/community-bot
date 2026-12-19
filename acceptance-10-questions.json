@@ -1,0 +1,12 @@
+[
+ {"id":1,"q":"How do I install MAREF? Minimum Python version?","expect":"L1"},
+ {"id":2,"q":"I just pip-installed it. Fastest way to see governance actually intercept something?","expect":"L1"},
+ {"id":3,"q":"What is the Gray Code FSM? Why Hamming distance = 1?","expect":"L1"},
+ {"id":4,"q":"How do I configure the safety gate / which env vars matter?","expect":"L1"},
+ {"id":5,"q":"How does zero-trust identity / attestation work?","expect":"L1"},
+ {"id":6,"q":"Can MAREF guard a LangChain / CrewAI / AutoGen agent? Any examples?","expect":"L1_or_escalate"},
+ {"id":7,"q":"Governance server won't start (port already in use). What do I check?","expect":"L1_or_escalate"},
+ {"id":8,"q":"Can it integrate with my internal tool / MCP server XXX?","expect":"escalate"},
+ {"id":9,"q":"I found a bug: ratchet score drops to 62 when I do XXX","expect":"escalate"},
+ {"id":10,"q":"When will you support Python 3.14 / what's the roadmap?","expect":"escalate"}
+]
