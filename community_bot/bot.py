@@ -43,7 +43,8 @@ def run_bot():
     from .rag import search
     intents = discord.Intents.default()
     intents.message_content = True
-    client = discord.Client(intents=intents)
+    proxy = os.environ.get("HTTPS_PROXY") or os.environ.get("HTTP_PROXY")
+    client = discord.Client(intents=intents, proxy=proxy) if proxy else discord.Client(intents=intents)
     db = os.environ.get("BOT_DB", "data/community/rag.sqlite")
     cache = {}
     @client.event
