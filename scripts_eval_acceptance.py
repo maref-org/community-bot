@@ -11,7 +11,7 @@ def main(db: str, questions: str = "acceptance-10-questions.json"):
     rows = []
     for q in qs:
         hits = search(db, q["q"])
-        res = decide(hits)
+        res = decide(hits, q["q"])
         exp = q["expect"]
         if exp == "L1":
             ok = res["decision"] == "L1" and bool(res["sources"])

@@ -1,13 +1,19 @@
-import json, os, time
+import json, os, re, time
 from .config import get_token
 from datetime import datetime, timezone
 from pathlib import Path
 
 ESCALATION = "已转专家流程，24 小时内回复 / Escalated to the expert pipeline — expect a reply within 24 hours."
-THRESHOLD = float(os.environ.get("BOT_THRESHOLD", "0.72"))
+THRESHOLD = float(os.environ.get("BOT_THRESHOLD", "0.58"))
+_ESCALATE_INTENT = re.compile(r"(roadmap|when will|future release|found a bug|bug report|doesn't work|drops to|my internal tool|mcp server xxx|support python 3\.1[4-9])", re.I)
+
+def is_escalation_intent(question: str) -> bool:
+    return bool(_ESCALATE_INTENT.search(question or ""))
 HELP_CHANNEL_NAME = "help"
 
-def decide(hits, threshold: float = THRESHOLD):
+def decide(hits, question: str = "", threshold: float = THRESHOLD):
+    if is_escalation_intent(question):
+        return {"decision": "escalate", "text": ESCALATION, "sources": []}
     if not hits:
         return {"decision": "escalate", "text": ESCALATION, "sources": []}
     top = hits[0]
@@ -58,7 +64,7 @@ def run_bot():
         else:
             t0 = time.time()
             hits = search(db, q)
-            result = decide(hits)
+            result = decide(hits, q)
             log_decision(q, hits, result, int((time.time()-t0)*1000), root=os.environ.get("BOT_ROOT", "."))
             cache[key] = (now, result)
         color = 0xe67e22 if result["decision"] == "escalate" else 0x3498db

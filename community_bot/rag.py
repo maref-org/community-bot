@@ -23,12 +23,19 @@ def build_index(docs_dir: str, db_path: str, embed_fn=embed_batch):
     conn.execute("CREATE TABLE chunks(id INTEGER PRIMARY KEY, path TEXT, section TEXT, content TEXT, embedding TEXT)")
     conn.execute("CREATE VIRTUAL TABLE chunks_fts USING fts5(path, section, content)")
     vectors = []
+    embs = [None] * len(chunks)
+    if embed_fn and chunks:
+        B = 32
+        for s in range(0, len(chunks), B):
+            batch = chunks[s:s+B]
+            try:
+                vs = embed_fn([c["content"] for c in batch])
+                for j, v in enumerate(vs):
+                    embs[s+j] = v
+            except Exception:
+                pass
     for i, c in enumerate(chunks):
-        vec = None
-        try:
-            vec = embed_fn([c["content"]])[0] if embed_fn else None
-        except Exception:
-            vec = None
+        vec = embs[i]
         conn.execute("INSERT INTO chunks(id,path,section,content,embedding) VALUES(?,?,?,?,?)",
                      (i, c["path"], c["section"], c["content"], json.dumps(vec) if vec else None))
         conn.execute("INSERT INTO chunks_fts(rowid,path,section,content) VALUES(?,?,?,?)",
