@@ -1,4 +1,5 @@
 import json, os, time
+from .config import get_token
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -65,4 +66,4 @@ def run_bot():
         if result["sources"]:
             embed.set_footer(text="Source: " + ", ".join(result["sources"]))
         await message.reply(embed=embed)
-    client.run(os.environ["DISCORD_BOT_TOKEN"])
+    client.run(get_token())
