@@ -5,7 +5,7 @@ from pathlib import Path
 
 ESCALATION = "已转专家流程，24 小时内回复 / Escalated to the expert pipeline — expect a reply within 24 hours."
 THRESHOLD = float(os.environ.get("BOT_THRESHOLD", "0.58"))
-_ESCALATE_INTENT = re.compile(r"(roadmap|when will|future release|found a bug|bug report|doesn't work|drops to|my internal tool|mcp server xxx|support python 3\.1[4-9])", re.I)
+_ESCALATE_INTENT = re.compile(r"(roadmap|when will|future release|found a bug|bug report|doesn't work|drops to|my internal\s+\w+|internal\s+(crm|tool|system|server)|mcp server xxx|support python 3\.1[4-9])", re.I)
 
 def is_escalation_intent(question: str) -> bool:
     return bool(_ESCALATE_INTENT.search(question or ""))
