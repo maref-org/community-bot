@@ -5,3 +5,4 @@ data/community/*.sqlite
 data/community/*.jsonl
 .governance/
 *.env
+logs/
